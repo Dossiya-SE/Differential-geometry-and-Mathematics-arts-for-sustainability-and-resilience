@@ -1,5 +1,11 @@
 # Mathematics Exploration for Sustainable Resilience
 
+## Scientific abstract
+
+**Scope and maturity:** Differential geometry and dynamics · research foundation.
+
+Builds a domain-neutral research platform connecting differential geometry, dynamical systems, resilience mathematics, reproducible experiments, and scientific visualization. Reference fixtures include sphere geodesic consistency and geometric transformations. The application domain is not selected; mathematical verification is distinct from empirical validation.
+
 ## Differential Geometry and Mathematical Art for Sustainability and Resilience
 
 [![Continuous integration](https://github.com/Dossiya-SE/Differential-geometry-and-Mathematics-arts-for-sustainability-and-resilience/actions/workflows/ci.yml/badge.svg)](https://github.com/Dossiya-SE/Differential-geometry-and-Mathematics-arts-for-sustainability-and-resilience/actions/workflows/ci.yml)
