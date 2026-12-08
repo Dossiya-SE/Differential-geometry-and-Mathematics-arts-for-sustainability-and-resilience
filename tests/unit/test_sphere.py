@@ -31,7 +31,9 @@ class SphereUnitTests(unittest.TestCase):
 
     def test_normalize_extreme_finite_vectors(self) -> None:
         for scale in (1e-300, 1e300):
-            np.testing.assert_allclose(normalize([scale, scale, 0.0]), [2**-0.5, 2**-0.5, 0.0], atol=1e-15)
+            np.testing.assert_allclose(
+                normalize([scale, scale, 0.0]), [2**-0.5, 2**-0.5, 0.0], atol=1e-15
+            )
 
     def test_geodesic_rejects_non_tangent_velocity_at_zero_time(self) -> None:
         with self.assertRaises(GeometryInputError):
