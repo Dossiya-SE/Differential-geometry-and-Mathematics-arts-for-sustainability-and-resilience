@@ -6,12 +6,8 @@
 
 Builds a domain-neutral research platform connecting differential geometry, dynamical systems, resilience mathematics, reproducible experiments, and scientific visualization. Reference fixtures include sphere geodesic consistency and geometric transformations. The application domain is not selected; mathematical verification is distinct from empirical validation.
 
-## Differential Geometry and Mathematical Art for Sustainability and Resilience
-
 [![Continuous integration](https://github.com/Dossiya-SE/Differential-geometry-and-Mathematics-arts-for-sustainability-and-resilience/actions/workflows/ci.yml/badge.svg)](https://github.com/Dossiya-SE/Differential-geometry-and-Mathematics-arts-for-sustainability-and-resilience/actions/workflows/ci.yml)
 [![Documentation](https://github.com/Dossiya-SE/Differential-geometry-and-Mathematics-arts-for-sustainability-and-resilience/actions/workflows/docs.yml/badge.svg)](https://github.com/Dossiya-SE/Differential-geometry-and-Mathematics-arts-for-sustainability-and-resilience/actions/workflows/docs.yml)
-
-This repository is a domain-neutral research platform for investigating how differential geometry, dynamical systems, sustainability mathematics, resilience theory, and mathematical art can be connected without confusing analogy with evidence.
 
 > **Traceability rule:** every substantive claim connects to evidence; every mathematical object connects to a specification; every computation connects to tests; every figure connects to reproducible data and declared visual encodings.
 
@@ -44,7 +40,7 @@ flowchart TD
     P -. "new questions, gaps and falsification" .-> E
 ```
 
-This six-node view is intentionally compressed. The authoritative end-to-end workflow is [`MSR-RA-002 — Scientific Research Lifecycle`](docs/SCIENTIFIC_RESEARCH_LIFECYCLE.md), rendered natively with Mermaid and covering primary-source acquisition, independent focal-paper reconstruction, equation-to-code traceability, reproduction, stress testing, independent validation, cross-paper mathematical synthesis, sustainable-resilience transfer falsification, mathematical art, publication, and feedback to new evidence.
+The authoritative workflow is [`MSR-RA-002 — Scientific Research Lifecycle`](docs/SCIENTIFIC_RESEARCH_LIFECYCLE.md). It governs source acquisition, reconstruction, verification, validation and application transfer.
 
 The layers are linked by identifiers, citations, schemas, tests, checksums, and provenance records. Passing through the diagram does not upgrade an `INFERRED` or `PROPOSED` statement to `OBSERVED` or `VALIDATED`.
 
