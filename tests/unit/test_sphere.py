@@ -63,6 +63,9 @@ class SphereUnitTests(unittest.TestCase):
         with self.assertRaises(GeometryInputError):
             exp_map(self.north, [0.0, 0.0, 0.1])
 
+    def test_geodesic_accepts_tangent_velocity_at_zero_time(self) -> None:
+        np.testing.assert_allclose(geodesic(self.north, self.east, 0.0), self.north)
+
     def test_antipodal_logarithm_is_rejected(self) -> None:
         with self.assertRaises(AntipodalError):
             log_map(self.north, -self.north)
