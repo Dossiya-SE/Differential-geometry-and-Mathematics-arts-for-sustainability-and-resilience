@@ -141,8 +141,11 @@ def geodesic(base: VectorLike, initial_velocity: VectorLike, time: float) -> Flo
     """Evaluate the geodesic ``gamma(time) = Exp_base(time * initial_velocity)``."""
     if not np.isfinite(time):
         raise GeometryInputError("time must be finite")
+    point = _unit(base, name="base")
     velocity = _vector(initial_velocity, name="initial_velocity")
-    return exp_map(base, time * velocity)
+    if abs(float(np.dot(point, velocity))) > _TANGENT_TOLERANCE:
+        raise GeometryInputError("initial_velocity must lie in T_base S^2")
+    return exp_map(point, time * velocity)
 
 
 def round_trip_residual(base: VectorLike, target: VectorLike) -> float:
