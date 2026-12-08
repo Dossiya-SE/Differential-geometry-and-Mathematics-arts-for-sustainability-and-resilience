@@ -40,6 +40,11 @@ class InversionUnitTests(unittest.TestCase):
             with self.subTest(r=r), self.assertRaises(InversionInputError):
                 invert_point([1, 0], [0, 0], r)
 
+    def test_overflow_raises_declared_domain_error(self) -> None:
+        for operation in (invert_point, inversion_jacobian):
+            with self.subTest(operation=operation), self.assertRaises(InversionInputError):
+                operation([1e-100, 0.0], [0.0, 0.0], 1e100)
+
     def test_rejects_underresolved_inverse(self) -> None:
         with self.assertRaises(InversionInputError):
             invert_point([1e308, 0], [0, 0], 1)
