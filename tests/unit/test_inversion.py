@@ -40,6 +40,10 @@ class InversionUnitTests(unittest.TestCase):
             with self.subTest(r=r), self.assertRaises(InversionInputError):
                 invert_point([1, 0], [0, 0], r)
 
+    def test_rejects_overflowing_scale_with_domain_error(self) -> None:
+        with self.assertRaises(InversionInputError):
+            invert_point([1, 0], [0, 0], 1e200)
+
     def test_rejects_underresolved_inverse(self) -> None:
         with self.assertRaises(InversionInputError):
             invert_point([1e308, 0], [0, 0], 1)

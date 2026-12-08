@@ -11,6 +11,7 @@ from msr.geometry.sphere import (
     GeometryInputError,
     distance,
     exp_map,
+    geodesic,
     is_on_sphere,
     is_tangent,
     log_map,
@@ -27,6 +28,16 @@ class SphereUnitTests(unittest.TestCase):
     def test_normalize(self) -> None:
         normalized = normalize([3.0, 4.0, 0.0])
         np.testing.assert_allclose(normalized, [0.6, 0.8, 0.0], atol=1e-15)
+
+    def test_normalize_extreme_finite_vectors(self) -> None:
+        for scale in (1e-300, 1e300):
+            np.testing.assert_allclose(
+                normalize([scale, scale, 0.0]), [2**-0.5, 2**-0.5, 0.0], atol=1e-15
+            )
+
+    def test_geodesic_rejects_non_tangent_velocity_at_zero_time(self) -> None:
+        with self.assertRaises(GeometryInputError):
+            geodesic(self.north, self.north, 0.0)
 
     def test_zero_vector_is_rejected(self) -> None:
         with self.assertRaises(GeometryInputError):

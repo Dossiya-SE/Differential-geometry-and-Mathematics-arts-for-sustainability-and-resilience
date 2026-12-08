@@ -44,10 +44,11 @@ def _vector(value: VectorLike, *, name: str) -> FloatVector:
 def normalize(value: VectorLike) -> FloatVector:
     """Return ``value / ||value||_2`` and reject zero or non-finite vectors."""
     array = _vector(value, name="value")
-    norm = float(np.linalg.norm(array))
-    if not np.isfinite(norm) or norm <= 0.0:
-        raise GeometryInputError("value must have a finite, nonzero norm")
-    return np.asarray(array / norm, dtype=np.float64)
+    scale = float(np.max(np.abs(array)))
+    if scale == 0.0:
+        raise GeometryInputError("value must be nonzero")
+    scaled = array / scale
+    return np.asarray(scaled / np.linalg.norm(scaled), dtype=np.float64)
 
 
 def _unit(value: VectorLike, *, name: str) -> FloatVector:
@@ -120,7 +121,7 @@ def exp_map(base: VectorLike, tangent: VectorLike) -> FloatVector:
 
 
 def log_map(base: VectorLike, target: VectorLike) -> FloatVector:
-    """Evaluate the principal ``Log_base(target)`` away from the cut locus."""
+    """Evaluate the principal logarithm outside the numerical cut-locus tolerance."""
     point = _unit(base, name="base")
     other = _unit(target, name="target")
     cosine = float(np.clip(np.dot(point, other), -1.0, 1.0))
@@ -131,7 +132,7 @@ def log_map(base: VectorLike, target: VectorLike) -> FloatVector:
     if theta <= _SMALL_ANGLE:
         return np.zeros(3, dtype=np.float64)
     if sine <= _ANTIPODAL_TOLERANCE and cosine < 0.0:
-        raise AntipodalError("principal logarithm is non-unique at the antipode")
+        raise AntipodalError("target is at or numerically too close to the antipodal cut locus")
 
     tangent = (theta / sine) * orthogonal
     return tangent_project(point, tangent)
@@ -141,8 +142,11 @@ def geodesic(base: VectorLike, initial_velocity: VectorLike, time: float) -> Flo
     """Evaluate the geodesic ``gamma(time) = Exp_base(time * initial_velocity)``."""
     if not np.isfinite(time):
         raise GeometryInputError("time must be finite")
+    point = _unit(base, name="base")
     velocity = _vector(initial_velocity, name="initial_velocity")
-    return exp_map(base, time * velocity)
+    if not is_tangent(point, velocity):
+        raise GeometryInputError("initial_velocity must lie in T_base S^2")
+    return exp_map(point, time * velocity)
 
 
 def round_trip_residual(base: VectorLike, target: VectorLike) -> float:

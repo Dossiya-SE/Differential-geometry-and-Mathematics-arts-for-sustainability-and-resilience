@@ -37,7 +37,8 @@ def _inputs(
     norm = hypot(*(float(v) for v in q))
     if not np.isfinite(norm) or norm == 0.0:
         raise InversionInputError("inversion is undefined at its center")
-    scale = float((radius / norm) ** 2)
+    ratio = float(radius) / norm
+    scale = ratio * ratio
     if not np.isfinite(scale) or scale == 0.0:
         raise InversionInputError("inversion is outside the binary64 dynamic range")
     return x, c, norm, scale
